@@ -1,0 +1,75 @@
+# Xbox Dev Controller configuration
+
+switch_profile_button: menu
+lock_button: guide
+rumble_on_switch: true
+
+haptics:
+  enabled: true
+  intensity: 0.7            # 0.0 to 1.0 global vibration strength
+  on_notification: true     # buzz when a macOS notification banner appears
+  on_edge_bump: true        # subtle bump when cursor hits display boundary
+  on_mouse_click: true      # crisp click feedback on mouse left/right press
+
+profiles:
+  default:
+    description: "Daily macOS navigation, mouse, PDF, and slideshow control"
+    app_switcher_button: l3   # tap L3 to open Cmd+Tab switcher (D-Pad/LB/RB pick, A/L3 confirm, LT/B cancel)
+    scroll:
+      axis_y: left_y
+      axis_x: left_x
+      axis_lock: true         # lock to dominant axis to prevent horizontal drift while scrolling vertically
+      deadzone: 0.18
+      speed: 950              # pixels/sec at full stick deflection
+      curve: 1.8              # >1 gives finer control near center
+      invert_y: false         # set true if macOS Natural Scrolling is disabled
+      invert_x: false
+    mouse:
+      axis_x: right_x
+      axis_y: right_y
+      deadzone: 0.16
+      speed: 1100             # pixels/sec at full stick deflection
+      curve: 2.0              # finer precision near center, faster at edge
+      sniper_button: r3       # tap R3 to toggle precision cursor speed
+      sniper_speed_scale: 0.35
+    buttons:
+      # --- Left side: arrow keys & tabs ---
+      dpad_up:
+        shortcut: up
+        repeat: true
+      dpad_down:
+        shortcut: down
+        repeat: true
+      dpad_left:
+        shortcut: left
+        repeat: true
+      dpad_right:
+        shortcut: right
+        repeat: true
+      lb: "cmd+shift+["
+      rb: "cmd+shift+]"
+      # --- Center: page top / bottom & screenshot ---
+      view:
+        shortcut: home
+        haptic: page_top
+      menu:
+        shortcut: end
+        haptic: page_bottom
+      share:
+        shortcut: "cmd+shift+4"
+        haptic: shutter
+      # --- Right side: mouse clicks & browser history ---
+      a: mouse_left
+      b: mouse_right
+      x: "cmd+["
+      y: "cmd+]"
+    triggers:
+      lt:
+        shortcut: esc
+        threshold: 0.45
+        haptic: escape
+      rt:
+        # Keynote play slideshow; use "cmd+return" for Google Slides / PowerPoint
+        shortcut: "cmd+opt+p"
+        threshold: 0.45
+        haptic: slideshow_start
